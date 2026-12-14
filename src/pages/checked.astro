@@ -1,0 +1,152 @@
+---
+import { at } from "../data/base.js";
+import Page from "../layouts/Page.astro";
+import boards from "../data/boards.json";
+import { products } from "../data/products.js";
+import { REVISION } from "../config.js";
+
+const all = products.map((product) => ({ ...product, ...boards[product.code] }));
+const sum = (pick) => all.reduce((total, board) => total + pick(board), 0);
+const tracks = sum((b) => b.counts.tracks), vias = sum((b) => b.counts.vias);
+
+const done = [
+  ["Every pad is connected", `${tracks} pieces of track and ${vias} holes between the two sides. None left dangling.`],
+  ["The rule check is clean", "KiCad looks for copper that's too thin, too close or too near the edge. It found none on any of the seven boards."],
+  ["Every schematic matches its board", "The drawing and the thing are the same thing. KiCad's schematic check still complains about four things, and we've checked that none of them matters."],
+  ["Nothing overlaps", "Every part has its own space, nothing hangs over a cut corner, and no pins sit under a coin cell."],
+  ["The 3D models match the board files", "Every pad, hole and track was compared with the design, and every part was measured against its datasheet."],
+];
+const notDone = [
+  ["Built one", "Not one of the seven exists."],
+  ["Powered one up", "See above."],
+  ["Written the firmware", "The boards with a microcontroller don't do anything yet. The readings on the displays are made up."],
+  ["Measured the Wi-Fi range on K6", "The copper is cleared around the antenna, which is a good start and not a measurement."],
+  ["Checked that they survive your keys", "Solder, gold and a bunch of keys have never been friends. We'll find out."],
+];
+---
+
+<Page title="Signs and warnings" description="What has been checked on the seven boards, and what hasn't. None has been built yet.">
+  <div class="checked">
+    <div class="intro">
+      <h1>Signs and warnings</h1>
+      <p>What's been checked, and what hasn't. Revision {REVISION} has only ever existed on a computer.</p>
+    </div>
+    <section aria-labelledby="done">
+      <h2 id="done">Done</h2>
+      <dl>
+        {done.map(([name, words]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{words}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <section class="not" aria-labelledby="not-done">
+      <h2 id="not-done">Not done</h2>
+      <dl>
+        {notDone.map(([name, words]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{words}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <section class="counts" aria-labelledby="counts">
+      <h2 id="counts">Board by board</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Board</th>
+            <th scope="col">Parts</th>
+            <th scope="col">Tracks</th>
+            <th scope="col">Holes between sides</th>
+          </tr>
+        </thead>
+        <tbody>
+          {all.map((board) => (
+            <tr>
+              <th scope="row"><a href={at(`/${board.slug}/`)}>{board.name}</a></th>
+              <td>{board.parts.filter((part) => part.fitted).length}</td>
+              <td>{board.counts.tracks}</td>
+              <td>{board.counts.vias}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  </div>
+</Page>
+
+<style>
+  .checked {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 6vw, 5.5rem) clamp(2rem, 6vw, 6rem);
+    padding: clamp(1rem, 3vw, 2.5rem) var(--edge) 0;
+  }
+
+  .intro,
+  .counts {
+    grid-column: 1 / -1;
+  }
+
+  .intro {
+    display: grid;
+    gap: 1rem;
+    font-size: 1.125rem;
+  }
+
+  h2 {
+    margin-bottom: 1.25rem;
+  }
+
+  dl {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  dt {
+    font-family: var(--lettering);
+    font-size: var(--step-1);
+    font-weight: var(--label);
+    line-height: 1.35;
+  }
+
+  dd {
+    max-width: 52ch;
+    margin-top: 0.3rem;
+  }
+
+  table {
+    width: min(100%, 48rem);
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 0.45rem 1rem 0.45rem 0;
+    text-align: left;
+    vertical-align: bottom;
+  }
+
+  thead th,
+  td {
+    font-family: var(--lettering);
+  }
+
+  tbody th {
+    font-weight: var(--body);
+  }
+
+  @media (max-width: 760px) {
+    .checked {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    thead th {
+      font-size: var(--step--1);
+    }
+  }
+</style>

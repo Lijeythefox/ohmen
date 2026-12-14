@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-lab/
+.astro/
+src/lab/
+tools/crossroads.mjs
+tools/shades.mjs
+/README.md
+*.log

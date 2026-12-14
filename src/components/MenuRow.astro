@@ -1,0 +1,15 @@
+---
+const { name, href, code, here } = Astro.props;
+---
+
+<a class="row" href={href} aria-current={here === href ? "page" : undefined}>
+  <span>{name}</span>
+  <span class="side">{here === href ? "You're here" : code}</span>
+</a>
+
+<style>
+  .side {
+    font-size: var(--step-0);
+    font-weight: var(--body);
+  }
+</style>

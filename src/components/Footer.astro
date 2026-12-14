@@ -1,0 +1,115 @@
+---
+import { at } from "../data/base.js";
+import { BRAND, PLACE, REVISION } from "../config.js";
+import { products } from "../data/products.js";
+import { seven, signs } from "../data/places.js";
+import Logo from "./Logo.astro";
+---
+
+<footer>
+  <div class="back">
+    <span class="hole" aria-hidden="true"></span>
+    <p class="name" role="img" aria-label={BRAND}><Logo /></p>
+    <p class="tagline">Small, honest tools</p>
+    <p class="rev">Rev {REVISION} – Designed in {PLACE}</p>
+    <ul>
+      <li><a href={seven.href}>{seven.name}</a></li>
+      {products.map((p) => <li><a href={at(`/${p.slug}/`)}>{p.code} {p.name}</a></li>)}
+      <li><a href={signs.href}>{signs.name}</a></li>
+    </ul>
+    <p class="colophon">
+      The lettering is Barlow, which takes after Californian number plates. The 3D models come straight from
+      the design files, so if something's wrong here, it's wrong there too.
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    margin-top: clamp(4rem, 9vw, 8rem);
+    color: var(--silk);
+  }
+
+  .back {
+    --corner: clamp(3rem, 11vw, 9rem);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1.25rem clamp(2rem, 6vw, 6rem);
+    padding: clamp(3rem, 7vw, 6rem) calc(var(--edge) + 1rem) 3rem;
+    background: var(--mask);
+    clip-path: polygon(var(--corner) 0, calc(100% - var(--corner)) 0, 100% var(--corner), 100% 100%, 0 100%, 0 var(--corner));
+  }
+
+  .hole {
+    position: absolute;
+    right: calc(var(--corner) * 0.42);
+    top: calc(var(--corner) * 0.42);
+    width: calc(var(--corner) * 0.98);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--page) 0 37%, #7d571a 37.5% 39%, var(--gold) 39.5% 69%, transparent 70%);
+  }
+
+  .name,
+  .tagline,
+  .rev {
+    grid-column: 1;
+    font-family: var(--lettering);
+  }
+
+  .name :global(svg) {
+    display: block;
+    width: auto;
+    height: 3.25rem;
+  }
+
+  .tagline {
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+
+  ul {
+    grid-column: 2;
+    grid-row: 2 / span 3;
+    align-self: end;
+    display: grid;
+    gap: 0.1rem;
+    font-family: var(--lettering);
+  }
+
+  li a {
+    display: inline-block;
+    padding: 0.2rem 0;
+    text-decoration: none;
+  }
+
+  li a:hover {
+    text-decoration: underline;
+  }
+
+  .colophon {
+    grid-column: 1;
+    margin-top: 1.5rem;
+    max-width: 46ch;
+    color: var(--silk-dim);
+    font-size: var(--step--1);
+  }
+
+  a:focus-visible {
+    outline-color: var(--silk);
+  }
+
+  @media (max-width: 760px) {
+    .back {
+      grid-template-columns: 1fr;
+      padding-top: 5.5rem;
+    }
+
+    ul {
+      grid-column: 1;
+      grid-row: auto;
+      margin-top: 1rem;
+    }
+  }
+</style>

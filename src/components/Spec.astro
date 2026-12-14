@@ -1,0 +1,82 @@
+---
+import { signs } from "../data/places.js";
+import boards from "../data/boards.json";
+import { REVISION, SELLING } from "../config.js";
+
+const { product } = Astro.props;
+const { size, parts } = boards[product.code];
+const bare = parts.some((part) => part.fitted) ? ", without the parts" : "";
+const rows = [...product.specs, ["Size", `${size[0]} × ${size[1]} × ${size[2]} mm${bare}`]];
+---
+
+<div class="spec">
+  <div class="story">{product.story.map((words) => <p>{words}</p>)}</div>
+  <dl>
+    {
+      rows.map(([name, value]) => (
+        <div>
+          <dt>{name}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <div class="catch">
+    <h2>The catch</h2>
+    <ul>{product.catches.map((words) => <li>{words}</li>)}</ul>
+  </div>
+  {!SELLING && <p class="status">Rev {REVISION}. Designed and checked on a computer, not built yet. <a href={signs.href}>See the checks</a></p>}
+</div>
+
+<style>
+  .spec {
+    display: grid;
+    gap: 2.25rem;
+  }
+
+  .story {
+    display: grid;
+    gap: 1rem;
+    font-size: 1.125rem;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  dt {
+    font-family: var(--lettering);
+    font-weight: var(--label);
+  }
+
+  .catch h2 {
+    margin-bottom: 0.75rem;
+    font-size: var(--step-2);
+  }
+
+  .catch ul {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 58ch;
+  }
+
+  .status {
+    padding: 1rem 1.25rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    clip-path: polygon(0.9rem 0, 100% 0, 100% calc(100% - 0.9rem), calc(100% - 0.9rem) 100%, 0 100%, 0 0.9rem);
+  }
+
+  @media (max-width: 520px) {
+    dl div {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+    }
+  }
+</style>

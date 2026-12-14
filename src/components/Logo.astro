@@ -1,0 +1,6 @@
+---
+import wordmark from "../brand/wordmark.svg?raw";
+const drawing = wordmark.replace(/\d+\.\d{3,}/g, (number) => String(Math.round(Number(number) * 10) / 10)).replace("<svg ", '<svg aria-hidden="true" focusable="false" ');
+---
+
+<Fragment set:html={drawing} />

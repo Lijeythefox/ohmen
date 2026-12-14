@@ -1,0 +1,107 @@
+---
+import { BRAND } from "../config.js";
+import { home, seven, signs } from "../data/places.js";
+import Logo from "./Logo.astro";
+import Menu from "./Menu.astro";
+const here = Astro.url.pathname.replace(/\/?$/, "/");
+---
+
+<header class="bar">
+  <a class="brand" href={home.href} aria-label={`${BRAND}, home`}><Logo /></a>
+  <nav aria-label="Main">
+    {[seven, signs].map(({ name, href }) => <a href={href} aria-current={here === href ? "page" : undefined}>{name}</a>)}
+  </nav>
+  <button class="lines" type="button" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" data-menu-open>
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<Menu />
+
+<noscript>
+  <style is:inline>
+    .bar .lines { display: none; }
+    .bar nav { display: flex !important; }
+  </style>
+</noscript>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.25rem);
+    min-height: var(--bar-height);
+    padding: 0.5rem var(--edge);
+    background: var(--bar);
+    color: var(--silk);
+    font-family: var(--lettering);
+    font-weight: var(--label);
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  .brand :global(svg) {
+    display: block;
+    width: auto;
+    height: 1.9rem;
+  }
+
+  .brand :global(.pupil) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  nav {
+    display: flex;
+    gap: inherit;
+  }
+
+  nav a {
+    padding: 0.35rem 0;
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 0.2em;
+  }
+
+  .lines {
+    display: grid;
+    align-content: center;
+    gap: 0.35rem;
+    width: 3rem;
+    height: 3rem;
+    margin-right: -0.6rem;
+    padding: 0 0.6rem;
+    border: 0;
+    background: none;
+  }
+
+  .lines span {
+    height: 0.2rem;
+    background: var(--silk);
+  }
+
+  .lines:hover span {
+    background: var(--accent);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline-color: var(--silk);
+  }
+
+  @media (max-width: 640px) {
+    nav {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { startBlinking } from "../viewer/blink.js";
+  startBlinking(document.querySelector(".bar .pupil")!);
+</script>

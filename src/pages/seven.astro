@@ -1,0 +1,117 @@
+---
+import Page from "../layouts/Page.astro";
+import Bunch from "../components/Bunch.astro";
+import Tray from "../components/Tray.astro";
+import { signs } from "../data/places.js";
+import { SELLING } from "../config.js";
+---
+
+<Page title="The seven" description="Seven small circuit boards for your keyring. Each one is a useful tool for makers, and none of them has a case.">
+  <section class="hero">
+    <div class="words">
+      <h1>The seven</h1>
+      <p class="lead">Seven tools for your keyring. None of them open a door.</p>
+      <p>
+        Each one is a bare circuit board that does one job: power, serial, logic, volts, parts, <span class="whole">Wi-Fi</span>, or just being a ruler. There's no case, because the board
+        is the product.
+      </p>
+    </div>
+    <Bunch />
+  </section>
+
+  <section class="seven" aria-labelledby="boards-title">
+    <h2 id="boards-title">Pick a board</h2>
+    <Tray>
+      <p class="size">Every board is 44 mm square with the corners cut off. Same hole, same ring, same place for the name.</p>
+    </Tray>
+  </section>
+
+  {!SELLING && <section class="honest" aria-labelledby="honest-title">
+    <h2 id="honest-title">You can't buy one yet</h2>
+    <div>
+      <p>
+        All seven are designed, routed and checked on a computer. None has been built. When they have been, and they work, this paragraph will turn into a button.
+      </p>
+      <p><a href={signs.href}>What's been checked, and what hasn't</a></p>
+    </div>
+  </section>}
+</Page>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 1rem clamp(1rem, 3vw, 3rem);
+    padding: clamp(0.5rem, 2vw, 2rem) 0 clamp(2rem, 5vw, 4rem) var(--edge);
+  }
+
+  .words {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .words p {
+    max-width: 46ch;
+  }
+
+  .words .lead {
+    max-width: 20ch;
+    font-size: var(--step-2);
+    line-height: 1.25;
+  }
+
+  .hero :global(figcaption) {
+    padding-right: var(--edge);
+    text-align: right;
+  }
+
+  .seven {
+    padding: clamp(3rem, 7vw, 6rem) var(--edge);
+  }
+
+  .seven h2 {
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .size {
+    font-family: var(--lettering);
+    font-size: var(--step-1);
+    line-height: 1.35;
+  }
+
+  .honest {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 1.25rem clamp(1rem, 3vw, 3rem);
+    padding: clamp(2rem, 5vw, 4rem) var(--edge) 0;
+  }
+
+  .honest div {
+    display: grid;
+    gap: 1rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .honest p {
+    max-width: 44ch;
+  }
+
+  @media (max-width: 860px) {
+    .hero,
+    .honest {
+      grid-template-columns: minmax(0, 1fr);
+      padding-right: var(--edge);
+    }
+
+    .hero {
+      padding-top: 1rem;
+    }
+
+    .hero :global(figcaption) {
+      padding-right: 0;
+      text-align: left;
+    }
+  }
+</style>

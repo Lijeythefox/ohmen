@@ -1,0 +1,73 @@
+---
+import { at } from "../data/base.js";
+import { products } from "../data/products.js";
+const { spin = 0 } = Astro.props;
+const names = Object.fromEntries(products.map((p) => [p.code, { name: p.name, href: at(`/${p.slug}/`) }]));
+---
+
+<figure class="bunch">
+  <div class="view" data-bunch data-spin={spin} data-names={JSON.stringify(names)}>
+    <img class="poster" src={at("/posters/bunch.webp")} alt="" width="1400" height="1120" fetchpriority="high" />
+    <canvas tabindex="0" role="img" aria-label="3D model of all seven boards hanging on one split ring. Drag, or use the arrow keys, to turn it."></canvas>
+    <span class="tag" aria-hidden="true" hidden></span>
+  </div>
+  <figcaption>All seven on one ring. Drag to turn them, click one to open it.</figcaption>
+</figure>
+
+<style>
+  .view {
+    aspect-ratio: 5 / 4;
+    overflow: visible;
+  }
+
+  .tag {
+    position: absolute;
+    z-index: 2;
+    padding: 0.35rem 0.75rem;
+    background: var(--mask);
+    color: var(--silk);
+    font-family: var(--lettering);
+    font-weight: var(--label);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  figcaption {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  canvas:focus-visible {
+    outline-offset: -3px;
+  }
+</style>
+
+<script>
+  import { whenNear } from "../viewer/start.js";
+
+  for (const view of document.querySelectorAll<HTMLElement>("[data-bunch]")) {
+    whenNear(view, async () => {
+      const { showBunch } = await import("../viewer/bunch.js");
+      const names = JSON.parse(view.dataset.names!);
+      const tag = view.querySelector<HTMLElement>(".tag")!;
+      const canvas = view.querySelector("canvas")!;
+      let over: string | null = null;
+      const bunch = await showBunch(view, {
+        spin: Number(view.dataset.spin),
+        onPick: (code: string | null) => code && location.assign(names[code].href),
+        onPoint: (code: string | null, event: PointerEvent | null) => {
+          tag.hidden = !code;
+          canvas.style.cursor = code ? "pointer" : "";
+          if (code && event) {
+            const area = view.getBoundingClientRect();
+            tag.textContent = `${code} ${names[code].name}`;
+            tag.style.left = `${Math.min(event.clientX - area.left + 14, area.width - 140)}px`;
+            tag.style.top = `${event.clientY - area.top - 40}px`;
+          }
+          if (code !== over) bunch.glow((over = code));
+        },
+      });
+      bunch.nudge();
+    });
+  }
+</script>

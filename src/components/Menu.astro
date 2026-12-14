@@ -1,0 +1,183 @@
+---
+import { at } from "../data/base.js";
+import { home, seven, signs } from "../data/places.js";
+import { products } from "../data/products.js";
+import Row from "./MenuRow.astro";
+const here = Astro.url.pathname.replace(/\/?$/, "/");
+const boards = [{ name: "All seven", href: seven.href }, ...products.map(({ name, slug, code }) => ({ name, href: at(`/${slug}/`), code }))];
+const open = boards.some(({ href }) => href === here);
+---
+
+<dialog aria-label="Menu" data-menu>
+  <div class="panel">
+    <button class="shut" type="button" aria-label="Close menu" data-menu-close>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" fill="none" stroke="currentColor" stroke-width="3"></path></svg>
+    </button>
+    <nav aria-label="All pages">
+      <ul>
+        <li><Row {...home} {here} /></li>
+        <li>
+          <button class="row" type="button" aria-expanded={String(open)} aria-controls="menu-boards" data-menu-boards>
+            <span>{seven.name}</span>
+            <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"></path></svg>
+          </button>
+          <ul class="boards" id="menu-boards" hidden={!open}>
+            {boards.map((board) => <li><Row {...board} {here} /></li>)}
+          </ul>
+        </li>
+        <li><Row {...signs} {here} /></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+
+<style>
+  dialog {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(26rem, 100vw - 3rem);
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--bar);
+    color: var(--silk);
+    font-family: var(--lettering);
+    font-weight: var(--label);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 2.5rem 100%, 0 calc(100% - 2.5rem));
+  }
+
+  dialog::backdrop {
+    background: none;
+  }
+
+  .panel {
+    display: grid;
+    align-content: start;
+    min-height: 100%;
+    padding: 0 var(--side) 3rem;
+    --side: clamp(1.25rem, 4.5vw, 1.75rem);
+  }
+
+  .shut {
+    display: grid;
+    place-items: center;
+    justify-self: end;
+    width: 3rem;
+    height: 3rem;
+    margin: calc((var(--bar-height) - 3rem) / 2) -0.6rem calc((var(--bar-height) - 3rem) / 2) 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .shut svg {
+    width: 1.5rem;
+  }
+
+  .shut:hover {
+    color: var(--accent);
+  }
+
+  ul {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  ul :global(.row) {
+    --corner: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.5rem 1.1rem;
+    border: 0;
+    background: var(--raised);
+    font-size: var(--step-1);
+    font-weight: var(--label);
+    line-height: 1.2;
+    text-align: left;
+    text-decoration: none;
+    clip-path: polygon(var(--corner) 0, 100% 0, 100% calc(100% - var(--corner)), calc(100% - var(--corner)) 100%, 0 100%, 0 var(--corner));
+  }
+
+  .boards {
+    margin-top: 0.4rem;
+    padding-left: 1.5rem;
+  }
+
+  .boards :global(.row) {
+    min-height: 2.8rem;
+    font-size: 1.125rem;
+  }
+
+  .arrow {
+    width: 1.25rem;
+  }
+
+  [aria-expanded="true"] .arrow {
+    transform: scaleY(-1);
+  }
+
+  ul :global(.row:hover),
+  ul :global(.row[aria-current]) {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  ul :global(.row:focus-visible),
+  button:focus-visible {
+    outline-color: var(--silk);
+    clip-path: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] {
+      transition: transform 0.18s cubic-bezier(0.2, 0.6, 0.3, 1);
+    }
+
+    @starting-style {
+      dialog[open] {
+        transform: translateX(100%);
+      }
+    }
+
+    .boards {
+      transition: clip-path 0.2s cubic-bezier(0.2, 0.6, 0.3, 1);
+      clip-path: inset(0 -1rem);
+    }
+
+    @starting-style {
+      .boards {
+        clip-path: inset(0 -1rem 100%);
+      }
+    }
+  }
+</style>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>("[data-menu]")!;
+  const opener = document.querySelector("[data-menu-open]")!;
+  const boards = menu.querySelector("[data-menu-boards]")!;
+  const list = document.getElementById("menu-boards")!;
+
+  opener.addEventListener("click", () => {
+    menu.showModal();
+    opener.setAttribute("aria-expanded", "true");
+  });
+  menu.addEventListener("click", ({ target }) => {
+    if (target === menu || (target as Element).closest("[data-menu-close]")) menu.close();
+  });
+  boards.addEventListener("click", () => {
+    list.hidden = !list.hidden;
+    boards.setAttribute("aria-expanded", String(!list.hidden));
+  });
+  menu.addEventListener("close", () => opener.setAttribute("aria-expanded", "false"));
+  addEventListener("pagehide", () => menu.close());
+</script>

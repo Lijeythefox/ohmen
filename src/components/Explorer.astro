@@ -1,0 +1,353 @@
+---
+import { at } from "../data/base.js";
+import boards from "../data/boards.json";
+import { netNotes } from "../data/products.js";
+
+const { product, showNets = true, showParts = true } = Astro.props;
+const board = boards[product.code];
+const fitted = board.parts.filter((part) => part.fitted);
+const bare = board.parts.filter((part) => !part.fitted);
+const groups = [
+  { title: "Parts", list: fitted },
+  { title: fitted.length ? "Bare gold" : "Everything on it", list: bare },
+].filter((group) => group.list.length);
+const nets = Object.entries(board.connections).sort((a, b) => b[1].length - a[1].length);
+const notes = Object.fromEntries(nets.map(([net, refs]) => [net, netNotes[net] ?? `Joins ${refs.join(", ")}.`]));
+const roles = Object.fromEntries(board.parts.map((part) => [part.ref, part]));
+---
+
+<section class="explorer" data-explorer data-code={product.code} data-notes={JSON.stringify(notes)} data-roles={JSON.stringify(roles)} aria-labelledby="inside">
+  <div class="stick">
+    <div class="view" data-view>
+      <img class="poster" src={at(`/posters/${product.code}.webp`)} alt="" width="640" height="640" fetchpriority="high" />
+      <canvas
+        tabindex="0"
+        role="img"
+        aria-label={`3D model of the ${product.name} board. Drag, or use the arrow keys, to turn it. Every part is described in the list on this page.`}></canvas>
+      <span class="tag" aria-hidden="true" hidden></span>
+    </div>
+    <p class="readout" aria-live="polite" data-readout>{fitted.length ? "Pick any part to see what it does." : "Pick any hole or pad to see what it's for."}</p>
+    <div class="controls">
+      <button class="button" type="button" data-flip>Turn over</button>
+      {fitted.length > 0 && <button class="button" type="button" data-lift aria-pressed="false">Lift the parts</button>}
+      <button class="button" type="button" data-clear hidden>Clear</button>
+    </div>
+  </div>
+
+  <div class="lists">
+    <slot />
+    {
+      showParts && (
+        <div class="parts">
+          <h2 id="inside">{fitted.length ? "What every part is for" : "What's on it"}</h2>
+          <p>{fitted.length ? `${fitted.length} parts, all doing something. Pick one to find it on the board.` : "No parts to fit. Pick a hole or a pad to find it on the board."}</p>
+          {groups.map((group) => (
+            <div>
+              {groups.length > 1 && <h3>{group.title}</h3>}
+              <ul>
+                {group.list.map((part) => (
+                  <li>
+                    <button type="button" data-ref={part.ref} aria-pressed="false">
+                      <span class="ref">{part.ref}</span>
+                      <span class="value">{part.value}</span>
+                      <span class="role">{part.role}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )
+    }
+    {
+      showNets && nets.length > 0 && (
+        <div class="nets">
+          <h2>What's connected to what</h2>
+          <p>Pick a connection and the copper lights up, on both sides. These are the real tracks: {board.counts.tracks} pieces, {board.counts.vias} holes between the sides.</p>
+          <ul>
+            {nets.map(([net, refs]) => (
+              <li>
+                <button type="button" data-net={net} aria-pressed="false">
+                  {net}
+                  <span class="hidden-label">, {refs.length} parts</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .explorer {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    padding: 0 var(--edge);
+  }
+
+  .stick {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+  }
+
+  .view {
+    aspect-ratio: 1;
+    max-height: calc(100vh - 11rem);
+    width: 100%;
+    margin: 0 auto;
+    overflow: visible;
+  }
+
+  .view canvas {
+    --spill: 1.75rem;
+    mask: linear-gradient(90deg, transparent, #000 var(--spill), #000 calc(100% - var(--spill)), transparent) intersect, linear-gradient(transparent, #000 var(--spill), #000 calc(100% - var(--spill)), transparent);
+  }
+
+  .tag {
+    position: absolute;
+    z-index: 2;
+    max-width: 20rem;
+    padding: 0.35rem 0.75rem;
+    background: var(--mask);
+    color: var(--silk);
+    font-family: var(--lettering);
+    font-weight: var(--label);
+    pointer-events: none;
+  }
+
+  .readout,
+  .controls {
+    position: relative;
+    z-index: 1;
+  }
+
+  .readout {
+    min-height: 5em;
+    padding-top: 1.6rem;
+    max-width: 54ch;
+    margin-bottom: 0.75rem;
+  }
+
+  .readout :global(b) {
+    font-family: var(--lettering);
+    font-weight: var(--label);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .lists {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+    align-content: start;
+    min-width: 0;
+  }
+
+  .lists h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .parts h3 {
+    margin: 2rem 0 0.5rem;
+  }
+
+  .parts ul {
+    margin-top: 1.25rem;
+  }
+
+  .parts h3 + ul {
+    margin-top: 0;
+  }
+
+  .parts button {
+    display: grid;
+    grid-template-columns: 3.4rem minmax(5.5rem, 10.5rem) minmax(0, 1fr);
+    gap: 0.25rem 0.75rem;
+    width: calc(100% + 1.5rem);
+    margin-left: -0.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    background: none;
+    text-align: left;
+    line-height: 1.45;
+  }
+
+  .ref,
+  .value {
+    font-family: var(--lettering);
+  }
+
+  .value {
+    overflow-wrap: anywhere;
+  }
+
+  .ref {
+    font-weight: var(--label);
+  }
+
+  .parts button:hover {
+    background: var(--page-light);
+  }
+
+  .parts button[aria-pressed="true"],
+  .nets button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .nets ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 1.25rem -0.6rem 0;
+  }
+
+  .nets button {
+    min-height: 2.2rem;
+    padding: 0.3rem 0.7rem;
+    border: 0;
+    background: var(--page-light);
+    font-family: var(--lettering);
+  }
+
+  .nets button:hover {
+    background: var(--page-deep);
+  }
+
+  @media (max-width: 860px) {
+    .explorer {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stick {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      margin: 0 calc(var(--edge) * -1);
+      padding: 0 var(--edge) 0.9rem;
+      background: var(--page) url("/concrete.webp") 0 0 / 1100px;
+    }
+
+    .view {
+      aspect-ratio: auto;
+      height: 38svh;
+    }
+
+    .view canvas {
+      --spill: 1rem;
+    }
+
+    .readout {
+      min-height: 5.6em;
+      padding-top: 0.9rem;
+      margin-bottom: 0.4rem;
+      font-size: var(--step--1);
+    }
+
+    .controls .button {
+      padding: 0.5rem 0.9rem;
+      font-size: 1rem;
+    }
+
+    .lists {
+      scroll-margin-top: 60svh;
+    }
+
+    .parts button {
+      grid-template-columns: 3rem minmax(0, 1fr);
+    }
+
+    .role {
+      grid-column: 2;
+    }
+  }
+</style>
+
+<script>
+  import { whenNear } from "../viewer/start.js";
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-explorer]")) {
+    const view = root.querySelector<HTMLElement>("[data-view]")!;
+    const readout = root.querySelector<HTMLElement>("[data-readout]")!;
+    const tag = root.querySelector<HTMLElement>(".tag")!;
+    const clear = root.querySelector<HTMLButtonElement>("[data-clear]")!;
+    const lift = root.querySelector<HTMLButtonElement>("[data-lift]");
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-ref], [data-net]")];
+    const roles = JSON.parse(root.dataset.roles!), notes = JSON.parse(root.dataset.notes!);
+    const hint = readout.textContent!;
+    let viewer: any = null;
+    let chosen: { ref?: string; net?: string } = {};
+
+    const say = (title: string, words: string) => {
+      const name = document.createElement("b");
+      name.textContent = title;
+      readout.replaceChildren(name, ` ${words}`);
+    };
+    const refresh = () => {
+      for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.ref ? button.dataset.ref === chosen.ref : button.dataset.net === chosen.net));
+      clear.hidden = !chosen.ref && !chosen.net;
+      tag.hidden = true;
+      if (chosen.ref) say(`${chosen.ref} ${roles[chosen.ref].value}.`, roles[chosen.ref].role);
+      else if (chosen.net) say(`${chosen.net}.`, notes[chosen.net]);
+      else readout.textContent = hint;
+    };
+    const choose = async (next: { ref?: string; net?: string }) => {
+      const again = next.ref === chosen.ref && next.net === chosen.net;
+      const before = chosen;
+      chosen = again ? {} : next;
+      refresh();
+      if (!viewer) return;
+      if (before.net || chosen.net) await viewer.net(chosen.net ?? null);
+      if (!chosen.net) viewer.select(chosen.ref ?? null);
+    };
+    for (const button of buttons) button.addEventListener("click", () => choose(button.dataset.ref ? { ref: button.dataset.ref } : { net: button.dataset.net }));
+    clear.addEventListener("click", () => {
+      choose({});
+      view.querySelector("canvas")!.focus();
+    });
+    root.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && (chosen.ref || chosen.net)) choose({});
+    });
+    root.querySelector("[data-flip]")!.addEventListener("click", () => viewer?.flip());
+    lift?.addEventListener("click", () => {
+      const on = lift.getAttribute("aria-pressed") !== "true";
+      lift.setAttribute("aria-pressed", String(on));
+      viewer?.lift(on);
+    });
+
+    whenNear(view, async () => {
+      const { showBoard } = await import("../viewer/single.js");
+      const canvas = view.querySelector("canvas")!;
+      let over: string | null = null;
+      viewer = await showBoard(view, {
+        code: root.dataset.code,
+        onPick: (ref: string | null) => choose(ref ? { ref } : {}),
+        onPoint: (ref: string | null, event: PointerEvent | null) => {
+          tag.hidden = !ref || Boolean(chosen.ref) || event?.pointerType === "touch";
+          canvas.style.cursor = ref ? "pointer" : "";
+          if (ref && event) {
+            const area = view.getBoundingClientRect();
+            tag.textContent = `${ref} ${roles[ref].value}`;
+            tag.style.left = `${Math.min(event.clientX - area.left + 14, area.width - 150)}px`;
+            tag.style.top = `${event.clientY - area.top - 42}px`;
+          }
+          if (ref === over || chosen.ref || chosen.net) return;
+          over = ref;
+          if (ref) say(`${ref} ${roles[ref].value}.`, roles[ref].role);
+          else readout.textContent = hint;
+        },
+      });
+      (root as any).viewer = viewer;
+      if (chosen.net) viewer.net(chosen.net);
+      else if (chosen.ref) viewer.select(chosen.ref);
+    });
+  }
+</script>

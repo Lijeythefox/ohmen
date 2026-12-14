@@ -1,0 +1,43 @@
+{
+  "name": "keychain-line-site",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "start": "npm install --no-audit --no-fund && npm run dev",
+    "data": "node tools/data.mjs",
+    "dev": "node tools/data.mjs && astro dev --port 4330",
+    "build": "node tools/data.mjs && astro build",
+    "build:lab": "node tools/data.mjs && astro build --mode lab --outDir dist-lab",
+    "preview": "astro preview --port 4331",
+    "concrete": "node tools/concrete.mjs",
+    "eye": "node tools/eye.mjs",
+    "posters": "node tools/posters.mjs",
+    "shots": "node tools/shots.mjs",
+    "audit": "node tools/audit.mjs",
+    "try": "node tools/try.mjs",
+    "crossroads": "node tools/crossroads.mjs",
+    "shades": "node tools/shades.mjs shade",
+    "fonts": "node tools/shades.mjs font",
+    "accents": "node tools/shades.mjs accent",
+    "models:test": "node tools/models.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "astro": "^7.5.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/b612": "^5.3.1",
+    "@fontsource/overpass": "^5.3.1",
+    "axe-core": "^4.14.1",
+    "lighthouse": "^13.8.0",
+    "puppeteer-core": "^26.1.0",
+    "sharp": "^0.35.6"
+  }
+}

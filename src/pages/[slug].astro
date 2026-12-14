@@ -1,0 +1,51 @@
+---
+import { at } from "../data/base.js";
+import Page from "../layouts/Page.astro";
+import Explorer from "../components/Explorer.astro";
+import Spec from "../components/Spec.astro";
+import { products } from "../data/products.js";
+
+export function getStaticPaths() {
+  return products.map((product, i) => ({ params: { slug: product.slug }, props: { product, next: products[(i + 1) % products.length] } }));
+}
+
+const { product, next } = Astro.props;
+---
+
+<Page title={`${product.code} ${product.name}`} description={`${product.line} ${product.story[0]}`}>
+  <div class="top">
+    <h1>{product.name}</h1>
+    <p>{product.line}</p>
+  </div>
+  <Explorer product={product}>
+    <Spec product={product} />
+  </Explorer>
+  <p class="next">Next on the ring: <a href={at(`/${next.slug}/`)}>{next.name}</a></p>
+</Page>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+    padding: clamp(1rem, 3vw, 2.5rem) var(--edge) 1.5rem;
+  }
+
+  .top > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .top p {
+    font-family: var(--lettering);
+    font-size: var(--step-2);
+    line-height: 1.25;
+  }
+
+  .next {
+    padding: clamp(3rem, 7vw, 6rem) var(--edge) 0;
+    font-family: var(--lettering);
+    font-size: var(--step-2);
+  }
+</style>

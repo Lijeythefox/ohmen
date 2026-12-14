@@ -1,0 +1,147 @@
+---
+import { at } from "../data/base.js";
+import Page from "../layouts/Page.astro";
+import { SELLING } from "../config.js";
+import { seven, signs } from "../data/places.js";
+
+const values = [
+  { name: "Show the working.", words: "If we checked it, we say how. If we didn't, we say that too." },
+  { name: "Nothing to hide.", words: "You can see every part and look up what it does. If something's ugly, we fix it instead of covering it up." },
+  { name: "No surprises.", words: "A tool should do what it says, then get out of the way." },
+  {
+    name: "Bad news first.",
+    words: `You should hear about a problem from us.${SELLING ? "" : " Here's the current one: nothing we've designed has been built yet."}`,
+    link: { href: signs.href, words: "See what's been checked" },
+  },
+];
+---
+
+<Page description="We design small, honest tools for people who like to know what's going on inside things. Designed in Hobart. Nothing has been built yet.">
+  <div class="front">
+    <div class="watcher"><img src={at("/eye.webp")} alt="" width="1600" height="1600" fetchpriority="high" /></div>
+    <section class="opening">
+      <h1>Go on, <span class="whole">look inside.</span></h1>
+      <p>We design small, honest tools for people who like to know what's going on inside things.</p>
+      <p id="seven"><a class="button main" href={seven.href}>See the seven</a></p>
+    </section>
+    <section class="values" aria-label="What we stand by">
+      {values.map(({ name, words, link }) => (
+        <div>
+          <h2>{name}</h2>
+          <p>{words}</p>
+          {link && <p><a href={link.href}>{link.words}</a></p>}
+        </div>
+      ))}
+    </section>
+  </div>
+</Page>
+
+<style>
+  .front {
+    --size: min(45vw, 84svh, 100svh - var(--bar-height));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--size);
+    column-gap: 2vw;
+    padding: 0 calc(var(--edge) * 0.6) 0 var(--edge);
+  }
+
+  .watcher {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .watcher img {
+    display: block;
+    position: sticky;
+    width: 100%;
+    height: auto;
+    top: calc(var(--bar-height) + (100svh - var(--bar-height) - var(--size)) / 2);
+    margin-top: calc((100svh - var(--bar-height) - var(--size)) / 2);
+  }
+
+  .opening {
+    grid-column: 1;
+    display: grid;
+    align-content: center;
+    gap: clamp(1.5rem, 2.4vw, 2.5rem);
+    min-height: calc(100svh - var(--bar-height));
+    padding: 2rem 0;
+  }
+
+  h1 {
+    font-size: clamp(3.4rem, 8.6vw, 10.5rem);
+    font-weight: var(--label);
+    letter-spacing: -0.035em;
+    line-height: 0.88;
+  }
+
+  .opening p {
+    max-width: 30ch;
+    font-size: var(--step-2);
+    line-height: 1.3;
+  }
+
+  .button {
+    padding: 1rem 1.75rem;
+    font-size: var(--step-1);
+  }
+
+  .values {
+    grid-column: 1;
+  }
+
+  .values div {
+    display: grid;
+    align-content: center;
+    gap: 1.25rem;
+    min-height: 78svh;
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 5.2vw, 6rem);
+    font-weight: var(--label);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+
+  .values p {
+    max-width: 32ch;
+    font-size: var(--step-2);
+    line-height: 1.35;
+  }
+
+  @media (max-width: 760px) {
+    .front {
+      display: block;
+    }
+
+    .watcher {
+      margin-right: calc(var(--edge) * -0.6);
+    }
+
+    .watcher img {
+      position: static;
+      width: min(100%, 54svh);
+      margin: 0.5rem 0 0 -1.2rem;
+    }
+
+    .opening {
+      min-height: 0;
+      padding: 0.5rem 0 3rem;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 19vw, 6rem);
+    }
+
+    .opening p,
+    .values p {
+      font-size: var(--step-1);
+    }
+
+    .values div {
+      min-height: 0;
+      padding: 3.5rem 0;
+    }
+  }
+</style>

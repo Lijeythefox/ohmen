@@ -1,0 +1,22 @@
+---
+import Page from "../layouts/Page.astro";
+import { seven } from "../data/places.js";
+---
+
+<Page title="Not connected" description="There's no page at this address.">
+  <div class="lost">
+    <h1>Not connected</h1>
+    <p>This address doesn't go anywhere. On a board we'd mark it with a small cross and move on.</p>
+    <p><a class="button main" href={seven.href}>Go to the seven</a></p>
+  </div>
+</Page>
+
+<style>
+  .lost {
+    display: grid;
+    gap: 1.5rem;
+    align-content: center;
+    min-height: 55vh;
+    padding: 2rem var(--edge);
+  }
+</style>

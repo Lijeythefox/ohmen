@@ -1,0 +1,142 @@
+---
+import { at } from "../data/base.js";
+import { products } from "../data/products.js";
+---
+
+<div class="tray view" data-tray>
+  <canvas aria-hidden="true"></canvas>
+  <ul>
+    {
+      products.map((p) => (
+        <li data-code={p.code}>
+          <a href={at(`/${p.slug}/`)}>
+            <span class="spot" data-spot>
+              <img src={at(`/posters/${p.code}_flat.webp`)} alt={`Front of the ${p.name} board`} width="694" height="694" loading="lazy" />
+            </span>
+            <span class="words">
+              <strong>{p.name}</strong>
+              <span class="code">{p.code}</span>
+              <span class="line">{p.line}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+    <li class="note"><slot /></li>
+  </ul>
+</div>
+
+<style>
+  .tray {
+    overflow: visible;
+  }
+
+  .tray canvas {
+    --spill: var(--edge);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 3vw, 3rem);
+  }
+
+  li a {
+    display: block;
+    text-decoration: none;
+  }
+
+  .spot {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    margin-bottom: 2.4rem;
+  }
+
+  .spot img {
+    position: absolute;
+    left: -12%;
+    top: -12%;
+    width: 124%;
+    height: 124%;
+  }
+
+  .tray[data-ready] .spot img {
+    opacity: 0;
+  }
+
+  .words {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.3rem 1rem;
+  }
+
+  strong,
+  .code {
+    font-family: var(--lettering);
+    font-size: var(--step-1);
+    font-weight: var(--label);
+    line-height: 1.2;
+  }
+
+  .code {
+    font-weight: var(--body);
+  }
+
+  a:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 0.2em;
+    text-underline-offset: 0.2em;
+  }
+
+  .line {
+    grid-column: 1 / -1;
+    line-height: 1.5;
+    max-width: 30ch;
+  }
+
+  .note {
+    align-self: end;
+  }
+
+  @media (max-width: 1080px) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    strong,
+    .code {
+      font-size: var(--step-0);
+    }
+
+    .line {
+      font-size: var(--step--1);
+    }
+
+    .note {
+      grid-column: span 1;
+    }
+  }
+</style>
+
+<script>
+  import { whenNear } from "../viewer/start.js";
+
+  for (const tray of document.querySelectorAll<HTMLElement>("[data-tray]")) {
+    if (!matchMedia("(hover: hover)").matches) tray.dataset.still = "true";
+    else whenNear(tray, async () => {
+      const { showTray } = await import("../viewer/tray.js");
+      await showTray(tray, tray.querySelectorAll("li[data-code]"));
+    });
+  }
+</script>
