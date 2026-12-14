@@ -21,14 +21,16 @@ export async function open() {
 export async function visit(browser, address, { width = 1440, height = 900, scale = 1, phone = false, calm = true, before } = {}) {
   const page = await browser.newPage();
   const problems = [];
+  const guess = (url) => url === new URL("/favicon.ico", BASE).href;
   page.on("pageerror", (fault) => problems.push(`${address}: ${fault.message}`));
-  page.on("console", (line) => ["error", "warn"].includes(line.type()) && problems.push(`${address}: ${line.type()}: ${line.text()}`));
+  page.on("console", (line) => ["error", "warn"].includes(line.type()) && !guess(line.location().url) && problems.push(`${address}: ${line.type()}: ${line.text()}`));
   page.on("requestfailed", (request) => problems.push(`${address}: could not load ${request.url()}`));
-  page.on("response", (answer) => answer.status() >= 400 && problems.push(`${address}: ${answer.status()} ${answer.url()}`));
+  page.on("response", (answer) => answer.status() >= 400 && !guess(answer.url()) && problems.push(`${address}: ${answer.status()} ${answer.url()}`));
   await page.setViewport({ width, height, deviceScaleFactor: scale, isMobile: phone, hasTouch: phone });
   if (calm) await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
   if (before) await page.evaluateOnNewDocument(before);
   await page.goto(BASE + address, { waitUntil: "load", timeout: 90000 });
+  await page.waitForFunction(() => document.body && !document.querySelector('meta[http-equiv="refresh"]'));
   return { page, problems };
 }
 
