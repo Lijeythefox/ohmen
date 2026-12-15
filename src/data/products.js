@@ -96,11 +96,11 @@ export const products = [
       ["Shows", "Value and which leg is which"],
       ["Chip", "ATmega328P"],
       ["Display", "0.91 inch OLED, 128 × 32"],
-      ["Power", "USB-C"],
+      ["Power", "USB-C (power only)"],
     ],
     catches: [
       "Discharge capacitors first. The test socket is wired straight to the chip.",
-      "It needs USB power. The socket carries no data.",
+      "It needs USB power. The USB-C port is power only.",
     ],
   },
   {
@@ -120,7 +120,7 @@ export const products = [
       ["Buttons", "RESET and BOOT"],
     ],
     catches: [
-      "Wi-Fi range hasn't been measured. The copper stays clear of the antenna, which is the part we can do on paper.",
+      "Wi-Fi range hasn't been measured. Espressif prefers the antenna to stick out past the board edge. Ours sits over the board to keep the shape, so range may be shorter. The copper stays clear of it.",
       "The infrared light gets its power from USB, so it won't transmit from a 3.3 V battery.",
     ],
   },
@@ -158,6 +158,7 @@ export const netNotes = {
   VOUT: "The output you connect things to.",
   VOUT_SW: "The output, before the fuse.",
   VSENSE: "The scaled-down voltage the microcontroller measures.",
+  VSENSE_OUT: "The output voltage, scaled down for the microcontroller to measure.",
   TXD: "Serial data leaving the board.",
   RXD: "Serial data coming in.",
   PROBE: "Whatever the probe tip is touching.",

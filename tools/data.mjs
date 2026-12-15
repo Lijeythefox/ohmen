@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const design = path.resolve(web, "..", "Keychain PCBs rev0.2");
+const design = path.resolve(web, "..", "Keychain PCBs rev0.3");
 const roles = JSON.parse(await readFile(path.join(web, "src/data/roles.json"), "utf8"));
 const round = (value) => Math.round(value * 1000) / 1000;
 const natural = (a, b) => a.localeCompare(b, "en", { numeric: true });
