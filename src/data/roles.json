@@ -8,7 +8,7 @@
     "C6": "Extra smoothing on the 3.3 V supply.",
     "C7": "Steadies the charger reading before it's measured.",
     "C8": "Steadies the output reading before it's measured.",
-    "F1": "Resettable fuse on the output. It trips, cools down, and works again.",
+    "F1": "Resettable fuse on the output. It's made to trip, cool down and work again.",
     "H1": "Keyring hole. Holds keys.",
     "J1": "Where the charger plugs in.",
     "J2": "Holds the 0.91 inch display.",
@@ -33,7 +33,7 @@
     "TP2": "Test pad, programming data.",
     "TP3": "Test pad, ground. For programming.",
     "U1": "Asks the charger for 5, 9, 12, 15 or 20 V over USB-C Power Delivery.",
-    "U2": "The microcontroller. Reads the buttons, measures the voltage, runs the display.",
+    "U2": "The microcontroller. There to read the buttons, measure the voltages and run the display. No firmware yet.",
     "U3": "Makes 3.3 V from whatever the charger is supplying."
   },
   "K2": {
@@ -41,8 +41,8 @@
     "C2": "Smooths the output of the 3.3 V regulator.",
     "C3": "Keeps fast noise out of the USB chip's supply.",
     "D1": "Power light. On when 3.3 V is present.",
-    "D2": "Flickers when data leaves your computer.",
-    "D3": "Flickers when data comes back.",
+    "D2": "Should flicker when data leaves your computer.",
+    "D3": "Should flicker when data comes back.",
     "F1": "Resettable fuse between the USB socket and everything else.",
     "H1": "Keyring hole. Holds keys.",
     "J1": "Plugs into your computer.",
@@ -58,17 +58,17 @@
     "R7": "Sets the brightness of the RX light.",
     "U1": "Turns USB into serial and back. Has its own clock inside.",
     "U2": "Makes 3.3 V from the USB port's 5 V.",
-    "U4": "Takes the static shock from your fingers, so U1 doesn't have to."
+    "U4": "There to take the static shock from your fingers, so U1 doesn't have to."
   },
   "K3": {
     "BT1": "Holds the CR2032 coin cell, on the back.",
     "BZ1": "The beeper.",
     "C1": "Keeps fast noise out of the microcontroller's supply.",
     "C2": "Small reserve for when the coin cell can't keep up with the beeper.",
-    "D1": "Clamps the probe input so a higher voltage can't reach the microcontroller.",
-    "D2": "Red. The pin is high.",
-    "D3": "Green. The pin is low.",
-    "D4": "Yellow. The pin is changing its mind.",
+    "D1": "There to stop a higher voltage reaching the microcontroller. Untested.",
+    "D2": "Red. Meant for high.",
+    "D3": "Green. Meant for low.",
+    "D4": "Yellow. Meant for a pin that's changing its mind.",
     "H1": "Keyring hole. Holds keys.",
     "J1": "The probe pin. Touch it to the thing you're wondering about.",
     "J2": "Clips to the target's ground and supply, so high and low mean the right voltages.",
@@ -85,14 +85,14 @@
     "TP1": "Test pad, 3 V. For programming.",
     "TP2": "Test pad, programming data.",
     "TP3": "Test pad, ground. For programming.",
-    "U1": "The microcontroller. Watches the pin and decides which light you get."
+    "U1": "The microcontroller. There to watch the pin and decide which light you get. No firmware yet."
   },
   "K4": {
     "BT1": "Holds the CR2032 that runs the board, on the back.",
     "C1": "Keeps fast noise out of the microcontroller's supply.",
     "C2": "Small reserve for when the display draws more than the cell likes.",
     "C3": "Steadies the reading before it's measured.",
-    "D1": "Clamps the measuring input if the voltage goes over range.",
+    "D1": "There to clamp the measuring input if the voltage goes over range. Untested.",
     "H1": "Keyring hole. Holds keys.",
     "J1": "Holds the 0.91 inch display.",
     "J2": "The 0–30 V input. Plus is marked.",
@@ -111,7 +111,7 @@
     "TP1": "Test pad, 3 V. For programming.",
     "TP2": "Test pad, programming data.",
     "TP3": "Test pad, ground. For programming.",
-    "U1": "The microcontroller. Measures, does the sums, runs the display."
+    "U1": "The microcontroller. There to measure, do the sums and run the display. No firmware yet."
   },
   "K5": {
     "C1": "Keeps fast noise out of the microcontroller's supply.",
@@ -144,7 +144,7 @@
     "TP7": "Programming pad, reset.",
     "TP8": "Programming pad, 5 V.",
     "TP9": "Programming pad, ground.",
-    "U1": "The microcontroller. Pushes current through the part in every direction and works out what it is.",
+    "U1": "The microcontroller. There to push current through the part in every direction and work out what it is. No firmware yet.",
     "U2": "A steady 2.5 V to check the supply against.",
     "Y1": "The 8 MHz clock that times the capacitor measurements."
   },
@@ -172,7 +172,7 @@
     "SW2": "BOOT button. Hold it while resetting to load new code.",
     "U1": "The ESP32-C3, with Wi-Fi, Bluetooth LE and its own antenna.",
     "U2": "Makes 3.3 V from the USB port's 5 V.",
-    "U4": "Takes the static shock from your fingers, so the ESP32 doesn't have to."
+    "U4": "There to take the static shock from your fingers, so the ESP32 doesn't have to."
   },
   "K7": {
     "H1": "Keyring hole. Holds keys.",

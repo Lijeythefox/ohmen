@@ -5,12 +5,14 @@ import { REVISION, SELLING } from "../config.js";
 
 const { product } = Astro.props;
 const { size, parts } = boards[product.code];
-const bare = parts.some((part) => part.fitted) ? ", without the parts" : "";
+const fitted = parts.some((part) => part.fitted);
+const bare = fitted ? ", without the parts" : "";
+const plan = fitted ? "Not built yet. This is what it's designed to do." : "Not made yet. This is what it's designed to show.";
 const rows = [...product.specs, ["Size", `${size[0]} × ${size[1]} × ${size[2]} mm${bare}`]];
 ---
 
 <div class="spec">
-  <div class="story">{product.story.map((words) => <p>{words}</p>)}</div>
+  <div class="story">{!SELLING && <p class="plan">{plan}</p>}{product.story.map((words) => <p>{words}</p>)}</div>
   <dl>
     {
       rows.map(([name, value]) => (
@@ -38,6 +40,11 @@ const rows = [...product.specs, ["Size", `${size[0]} × ${size[1]} × ${size[2]}
     display: grid;
     gap: 1rem;
     font-size: 1.125rem;
+  }
+
+  .plan {
+    font-family: var(--lettering);
+    font-weight: var(--label);
   }
 
   dl {

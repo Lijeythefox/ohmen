@@ -12,7 +12,7 @@ const tracks = sum((b) => b.counts.tracks), vias = sum((b) => b.counts.vias);
 const done = [
   ["Every pad is connected", `${tracks} pieces of track and ${vias} holes between the two sides. None left dangling.`],
   ["The rule check is clean", "KiCad looks for copper that's too thin, too close or too near the edge. It found none on any of the seven boards."],
-  ["Every schematic matches its board", "The drawing and the thing are the same thing. KiCad's schematic check still complains about four things, and we've checked that none of them matters."],
+  ["Every schematic matches its board", "The drawing and the thing are the same thing. KiCad's schematic check still complains about four things, and we've read through each one and don't think any of them matters."],
   ["Nothing overlaps", "Every part has its own space, nothing hangs over a cut corner, and no pins sit under a coin cell."],
   ["The 3D models match the board files", "Every pad, hole and track was compared with the design, and every part was measured against its datasheet."],
 ];

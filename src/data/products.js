@@ -3,20 +3,20 @@ export const products = [
     code: "K1",
     name: "PD Power",
     slug: "k1-pd-power",
-    line: "A bench supply made from the charger you already own.",
+    line: "Designed to make a bench supply out of the charger you already own.",
     story: [
-      "Plug in a USB-C charger, pick 5, 9, 12, 15 or 20 volts, and press the button that turns the output on. The output stays off until you do.",
-      "The display shows the voltage that's actually there. That isn't always the one you asked for.",
+      "The plan: plug in a USB-C charger, pick 5, 9, 12, 15 or 20 volts, and press the button that turns the output on. The output is designed to stay off until you do.",
+      "It's designed to measure the voltage at the output and show you that. It isn't always the one you asked for.",
     ],
     specs: [
       ["In", "USB-C charger with Power Delivery"],
-      ["Out", "5, 9, 12, 15 or 20 V, if the charger offers it"],
+      ["Out", "Designed for 5, 9, 12, 15 or 20 V, if the charger offers it"],
       ["Current", "About 1 A"],
       ["Display", "0.91 inch OLED, 128 × 32"],
       ["Protection", "Resettable fuse on the output"],
     ],
     catches: [
-      "About 1 A is the limit, whatever the charger says. The copper tracks are 0.4 mm wide.",
+      "Designed for about 1 A, whatever the charger says. The copper tracks are 0.4 mm wide.",
       "It can only ask. A 5 V charger will keep giving you 5 V.",
     ],
   },
@@ -27,14 +27,14 @@ export const products = [
     line: "USB on one side, 3.3 V serial on the other.",
     story: [
       "For talking to a board that has nothing to say over USB. Seven pins carry ground, 3.3 V, 5 V, TX, RX, and the two lines that reset an ESP32.",
-      "It presses the ESP32's buttons for you when you upload code, so you can stop holding two of them down with one thumb.",
+      "It's designed to press the ESP32's buttons for you when you upload code, so you can stop holding two of them down with one thumb.",
     ],
     specs: [
       ["In", "USB-C"],
       ["Out", "3.3 V serial on 2.54 mm pins"],
       ["Chip", "WCH CH340C"],
       ["Lights", "Power, TX, RX"],
-      ["Protection", "Resettable fuse and static protection"],
+      ["Protection", "Resettable fuse and static protection, neither tested"],
     ],
     catches: [
       "The signals are 3.3 V only. The 5 V pin is for power.",
@@ -45,13 +45,13 @@ export const products = [
     code: "K3",
     name: "Logic Probe",
     slug: "k3-logic-probe",
-    line: "High, low, or changing its mind.",
+    line: "Designed to tell high from low from changing its mind.",
     story: [
-      "Clip it to ground and the supply, then touch the tip to a pin. Red is high, green is low, yellow is pulsing.",
-      "Press MODE and it's a continuity tester. It beeps when two points are connected, so you can keep your eyes on the probe.",
+      "Clip it to ground and the supply, then touch the tip to a pin. It's designed to light red for high, green for low and yellow for pulsing.",
+      "MODE is meant to turn it into a continuity tester. It should beep when two points are connected, so you can keep your eyes on the probe.",
     ],
     specs: [
-      ["Reads", "High, low and pulses"],
+      ["Designed to read", "High, low and pulses"],
       ["Also", "Continuity, with a beeper"],
       ["Power", "One CR2032"],
       ["Connections", "Probe tip, ground clip, supply clip"],
@@ -65,13 +65,13 @@ export const products = [
     code: "K4",
     name: "Volt",
     slug: "k4-volt",
-    line: "Reads 0 to 30 volts, and catches coin cells lying.",
+    line: "Designed to read 0 to 30 volts, and to catch coin cells lying.",
     story: [
-      "Two pins in, one number out. MODE turns that number into a percentage for a lithium battery.",
-      "The other two pins test coin cells. A flat cell can read 3 V until something asks it for current, so this asks it for current.",
+      "Two pins in, one number out. MODE is meant to turn that number into a percentage for a lithium battery.",
+      "The other two pins test coin cells. A flat cell can read 3 V until something asks it for current, so this is designed to ask it for current.",
     ],
     specs: [
-      ["Range", "0 to 30 V"],
+      ["Designed range", "0 to 30 V"],
       ["Also", "Lithium battery percentage, coin cell test"],
       ["Test load", "About 3 mA"],
       ["Display", "0.91 inch OLED, 128 × 32"],
@@ -79,7 +79,7 @@ export const products = [
     ],
     catches: [
       "It's a pocket voltmeter. Keep it away from the mains.",
-      "Yes, it runs on a coin cell, and yes, it can test its own spare.",
+      "Yes, it's designed to run on a coin cell, and yes, to test its own spare.",
     ],
   },
   {
@@ -88,12 +88,12 @@ export const products = [
     slug: "k5-part-id",
     line: "For the drawer of parts you meant to label.",
     story: [
-      "Push the legs into any of the three holes and press TEST. It works out whether you have a resistor, a capacitor, a diode or a transistor.",
-      "For a transistor it also tells you which leg is which, so you don't have to find a datasheet for a part you can't read the name of.",
+      "Push the legs into any of the three holes and press TEST. It's designed to work out whether you have a resistor, a capacitor, a diode or a transistor.",
+      "For a transistor it should also tell you which leg is which, so you don't have to find a datasheet for a part you can't read the name of.",
     ],
     specs: [
-      ["Finds", "Resistors, capacitors, diodes, transistors"],
-      ["Shows", "Value and which leg is which"],
+      ["Designed to find", "Resistors, capacitors, diodes, transistors"],
+      ["Designed to show", "Value and which leg is which"],
       ["Chip", "ATmega328P"],
       ["Display", "0.91 inch OLED, 128 × 32"],
       ["Power", "USB-C (power only)"],
@@ -109,8 +109,8 @@ export const products = [
     slug: "k6-pocket-c3",
     line: "An ESP32-C3 small enough to lose, on a ring so you don't.",
     story: [
-      "Wi-Fi, Bluetooth LE, USB, six general pins, one RGB light and an infrared transmitter.",
-      "It's for the five-minute idea you have away from your bench. The infrared light is for the television in the waiting room.",
+      "Designed with Wi-Fi, Bluetooth LE, USB, six general pins, one RGB light and an infrared transmitter.",
+      "It's for the five-minute idea you have away from your bench. The infrared light is meant for the television in the waiting room.",
     ],
     specs: [
       ["Chip", "ESP32-C3-WROOM-02"],
@@ -131,7 +131,7 @@ export const products = [
     line: "No parts, no battery, no updates.",
     story: [
       "A ruler, the resistor colour code, part sizes in real gold, holes for measuring wire, and gauges for pin spacing.",
-      "The back has the formulas you look up every time. It's the only board in the set that can't break.",
+      "The back has the formulas you look up every time. It's the only board in the set with nothing on it to break.",
     ],
     specs: [
       ["Ruler", "2.7 cm"],

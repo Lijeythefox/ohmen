@@ -26,7 +26,7 @@ const roles = Object.fromEntries(board.parts.map((part) => [part.ref, part]));
         aria-label={`3D model of the ${product.name} board. Drag, or use the arrow keys, to turn it. Every part is described in the list on this page.`}></canvas>
       <span class="tag" aria-hidden="true" hidden></span>
     </div>
-    <p class="readout" aria-live="polite" data-readout>{fitted.length ? "Pick any part to see what it does." : "Pick any hole or pad to see what it's for."}</p>
+    <p class="readout" aria-live="polite" data-readout>{fitted.length ? "Pick any part to see what it's for." : "Pick any hole or pad to see what it's for."}</p>
     <div class="controls">
       <button class="button" type="button" data-flip>Turn over</button>
       {fitted.length > 0 && <button class="button" type="button" data-lift aria-pressed="false">Lift the parts</button>}
@@ -40,7 +40,7 @@ const roles = Object.fromEntries(board.parts.map((part) => [part.ref, part]));
       showParts && (
         <div class="parts">
           <h2 id="inside">{fitted.length ? "What every part is for" : "What's on it"}</h2>
-          <p>{fitted.length ? `${fitted.length} parts, all doing something. Pick one to find it on the board.` : "No parts to fit. Pick a hole or a pad to find it on the board."}</p>
+          <p>{fitted.length ? `${fitted.length} parts, each with a job to do. Pick one to find it on the board.` : "No parts to fit. Pick a hole or a pad to find it on the board."}</p>
           {groups.map((group) => (
             <div>
               {groups.length > 1 && <h3>{group.title}</h3>}
