@@ -92,6 +92,10 @@ const [first, ...rest] = machine.pictures;
     gap: 1rem;
   }
 
+  .rest > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .spec {
     display: grid;
     gap: 2.25rem;

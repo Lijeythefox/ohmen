@@ -8,6 +8,7 @@ export const machines = [
       "Idle is the arm. The Lamp is the head it wears: a warm 10 W light with a small camera looking down the same line, so the light is meant to follow your hands.",
       "When nothing's happening it's designed to breathe, look round now and then, and droop to sleep when you leave. No face, no screen, no voice. The plan is for it to seem alive from the way it moves.",
       "The gold collar at the wrist is where heads twist on and off: a quarter turn, then a pull. Lamp is the first head.",
+      "A dock is meant to let Idle change heads by itself. Its base drops into a steel plate with two cups. Idle pushes the head it's wearing into the empty cup, and the cup turns it a quarter turn, like the click on a pen, so Idle can pull away without it. There's no motor in the dock. The other cup holds Grip, a second head with soft fingers, which is only a first shape so far.",
     ],
     specs: [
       ["Arm", "Four joints: base, shoulder, elbow and wrist"],
@@ -22,12 +23,14 @@ export const machines = [
       "The lamp head is designed to run at about 55 °C. It says so underneath.",
       "It's meant to listen for one word, trained on your voice. It will probably miss you when you have a cold.",
       "The elbow and wrist can pinch. It's not for children.",
+      "The dock is a first shape. How the cups click round hasn't been worked out, and nobody knows yet if Idle can line up closely enough to use it. The plate is about 40 cm across.",
     ],
     status: "Designed and modelled on a computer. Not built yet.",
     pictures: [
       { file: "idle_hero", alt: "Idle on concrete: a black arm on an eight-sided base, with the lamp head on a gold collar." },
       { file: "idle_lamp", alt: "Closer view of Idle's wrist, the gold collar and the eight-sided lamp head." },
       { file: "lamp_face", alt: "The lamp head from below, with the round lens in the middle." },
+      { file: "idle_dock", alt: "Idle on its dock: a steel plate round the base with a cup on each side. The left cup holds the Grip head and the right one is empty." },
     ],
   },
   {
