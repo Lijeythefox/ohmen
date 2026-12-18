@@ -2,7 +2,8 @@
 import { at } from "../data/base.js";
 import { BRAND, PLACE, REVISION } from "../config.js";
 import { products } from "../data/products.js";
-import { seven, signs } from "../data/places.js";
+import { machines } from "../data/machines.js";
+import { machinery, seven, signs } from "../data/places.js";
 import Logo from "./Logo.astro";
 ---
 
@@ -15,7 +16,9 @@ import Logo from "./Logo.astro";
     <ul>
       <li><a href={seven.href}>{seven.name}</a></li>
       {products.map((p) => <li><a href={at(`/${p.slug}/`)}>{p.code} {p.name}</a></li>)}
-      <li><a href={signs.href}>{signs.name}</a></li>
+      <li class="gap"><a href={machinery.href}>{machinery.name}</a></li>
+      {machines.map((m) => <li><a href={at(`/machines/${m.slug}/`)}>{m.name}</a></li>)}
+      <li class="gap"><a href={signs.href}>{signs.name}</a></li>
     </ul>
     <p class="colophon">
       The lettering is Barlow, which takes after Californian number plates. The 3D models come straight from
@@ -76,6 +79,10 @@ import Logo from "./Logo.astro";
     display: grid;
     gap: 0.1rem;
     font-family: var(--lettering);
+  }
+
+  .gap {
+    margin-top: 0.6rem;
   }
 
   li a {

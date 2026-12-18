@@ -1,0 +1,162 @@
+---
+import { at } from "../../data/base.js";
+import Page from "../../layouts/Page.astro";
+import { machines } from "../../data/machines.js";
+import { machinery } from "../../data/places.js";
+import { SELLING } from "../../config.js";
+
+export function getStaticPaths() {
+  return machines.map((machine, i) => ({ params: { slug: machine.slug }, props: { machine, next: machines[(i + 1) % machines.length] } }));
+}
+
+const { machine, next } = Astro.props;
+const [first, ...rest] = machine.pictures;
+---
+
+<Page title={machine.name} description={`${machine.line} ${machine.story[0]}`}>
+  <div class="top">
+    <h1>{machine.name}</h1>
+    <p>{machine.line}</p>
+  </div>
+  <div class="body">
+    <div class="pictures">
+      <img class="first" src={at(`/machines/${first.file}.webp`)} alt={first.alt} width="1800" height="1200" fetchpriority="high" />
+      {rest.length > 0 && <div class="rest">{rest.map((picture) => <img src={at(`/machines/${picture.file}.webp`)} alt={picture.alt} width="1800" height="1200" loading="lazy" />)}</div>}
+    </div>
+    <div class="spec">
+      <div class="story">
+        {!SELLING && <p class="plan">Not built yet. This is what it's designed to do.</p>}
+        {machine.head && <p class="head">Shown {machine.head}.</p>}
+        {machine.story.map((words) => <p>{words}</p>)}
+      </div>
+      <dl>
+        {machine.specs.map(([name, value]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="catch">
+        <h2>The catch</h2>
+        <ul>{machine.catches.map((words) => <li>{words}</li>)}</ul>
+      </div>
+      {!SELLING && <p class="status">{machine.status} <a href={machinery.href}>All three machines</a></p>}
+    </div>
+  </div>
+  <p class="next">Next machine: <a href={at(`/machines/${next.slug}/`)}>{next.name}</a></p>
+</Page>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+    padding: clamp(1rem, 3vw, 2.5rem) var(--edge) 1.5rem;
+  }
+
+  .top p {
+    font-family: var(--lettering);
+    font-size: var(--step-2);
+    line-height: 1.25;
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+    padding: 0 var(--edge);
+  }
+
+  .pictures {
+    display: grid;
+    gap: 1rem;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--mask);
+  }
+
+  .first {
+    clip-path: polygon(7% 0, 100% 0, 100% 90%, 93% 100%, 0 100%, 0 10%);
+  }
+
+  .rest {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .spec {
+    display: grid;
+    gap: 2.25rem;
+  }
+
+  .story {
+    display: grid;
+    gap: 1rem;
+    font-size: 1.125rem;
+  }
+
+  .plan {
+    font-family: var(--lettering);
+    font-weight: var(--label);
+  }
+
+  dl {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  dt {
+    font-family: var(--lettering);
+    font-weight: var(--label);
+  }
+
+  .catch h2 {
+    margin-bottom: 0.75rem;
+    font-size: var(--step-2);
+  }
+
+  .catch ul {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 58ch;
+  }
+
+  .status {
+    padding: 1rem 1.25rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    clip-path: polygon(0.9rem 0, 100% 0, 100% calc(100% - 0.9rem), calc(100% - 0.9rem) 100%, 0 100%, 0 0.9rem);
+  }
+
+  .next {
+    padding: clamp(3rem, 7vw, 6rem) var(--edge) 0;
+    font-family: var(--lettering);
+    font-size: var(--step-2);
+  }
+
+  @media (max-width: 860px) {
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    dl div {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+    }
+  }
+</style>

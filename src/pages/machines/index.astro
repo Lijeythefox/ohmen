@@ -1,0 +1,142 @@
+---
+import { at } from "../../data/base.js";
+import Page from "../../layouts/Page.astro";
+import { family, machines } from "../../data/machines.js";
+import { seven } from "../../data/places.js";
+import { SELLING } from "../../config.js";
+---
+
+<Page title="The machines" description="Idle, Witness and Raptor: a desk lamp arm, a bench camera and a walking kit. Designed on a computer. None has been built.">
+  <section class="hero">
+    <div class="words">
+      <h1>The machines</h1>
+      <p class="lead">Three things with motors, a camera and legs.</p>
+      <p>
+        Same black, same cut corners as <a href={seven.href}>the seven</a>. Idle and Witness each have one gold part: the one you twist or press.
+      </p>
+    </div>
+    <figure class="family">
+      <img src={at(`/machines/${family.file}.webp`)} alt={family.alt} width="1800" height="1200" fetchpriority="high" />
+    </figure>
+  </section>
+
+  <section class="list" aria-labelledby="list-title">
+    <h2 id="list-title">Pick a machine</h2>
+    <ul>
+      {machines.map((machine) => (
+        <li>
+          <a href={at(`/machines/${machine.slug}/`)}>
+            <img src={at(`/machines/${machine.pictures[0].file}.webp`)} alt="" width="1800" height="1200" loading="lazy" />
+            <span class="name">{machine.name}</span>
+            <span class="line">{machine.line}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {!SELLING && <section class="honest" aria-labelledby="honest-title">
+    <h2 id="honest-title">You can't buy one yet</h2>
+    <p>All three are designed on a computer. None has been built, and none has firmware yet. The pictures show the design files.</p>
+  </section>}
+</Page>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 1rem clamp(1rem, 3vw, 3rem);
+    padding: clamp(0.5rem, 2vw, 2rem) var(--edge) clamp(2rem, 5vw, 4rem);
+  }
+
+  .words {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .words p {
+    max-width: 46ch;
+  }
+
+  .words .lead {
+    max-width: 20ch;
+    font-size: var(--step-2);
+    line-height: 1.25;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--mask);
+  }
+
+  .family img {
+    clip-path: polygon(8% 0, 100% 0, 100% 92%, 92% 100%, 0 100%, 0 8%);
+  }
+
+  .list {
+    padding: clamp(3rem, 7vw, 6rem) var(--edge);
+  }
+
+  .list h2 {
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .list ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .list a {
+    display: grid;
+    gap: 0.6rem;
+    text-decoration: none;
+  }
+
+  .list img {
+    clip-path: polygon(10% 0, 100% 0, 100% 85%, 90% 100%, 0 100%, 0 15%);
+  }
+
+  .name {
+    font-family: var(--lettering);
+    font-size: var(--step-2);
+    font-weight: var(--label);
+    line-height: 1.1;
+  }
+
+  .list a:hover .name {
+    text-decoration: underline;
+    text-decoration-thickness: 0.12em;
+  }
+
+  .line {
+    max-width: 34ch;
+  }
+
+  .honest {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 1.25rem clamp(1rem, 3vw, 3rem);
+    padding: clamp(2rem, 5vw, 4rem) var(--edge) 0;
+  }
+
+  .honest p {
+    max-width: 44ch;
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 860px) {
+    .hero,
+    .honest {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .list ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

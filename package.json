@@ -12,6 +12,7 @@
     "preview": "astro preview --port 4331",
     "concrete": "node tools/concrete.mjs",
     "eye": "node tools/eye.mjs",
+    "machines": "node tools/machines.mjs",
     "posters": "node tools/posters.mjs",
     "shots": "node tools/shots.mjs",
     "audit": "node tools/audit.mjs",

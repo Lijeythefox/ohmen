@@ -1,6 +1,6 @@
 ---
 import { at } from "../data/base.js";
-import { home, seven, signs } from "../data/places.js";
+import { home, machinery, seven, signs } from "../data/places.js";
 import { products } from "../data/products.js";
 import Row from "./MenuRow.astro";
 const here = Astro.url.pathname.replace(/\/?$/, "/");
@@ -25,6 +25,7 @@ const open = boards.some(({ href }) => href === here);
             {boards.map((board) => <li><Row {...board} {here} /></li>)}
           </ul>
         </li>
+        <li><Row {...machinery} {here} /></li>
         <li><Row {...signs} {here} /></li>
       </ul>
     </nav>

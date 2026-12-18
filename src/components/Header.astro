@@ -1,6 +1,6 @@
 ---
 import { BRAND } from "../config.js";
-import { home, seven, signs } from "../data/places.js";
+import { home, machinery, seven, signs } from "../data/places.js";
 import Logo from "./Logo.astro";
 import Menu from "./Menu.astro";
 const here = Astro.url.pathname.replace(/\/?$/, "/");
@@ -9,7 +9,7 @@ const here = Astro.url.pathname.replace(/\/?$/, "/");
 <header class="bar">
   <a class="brand" href={home.href} aria-label={`${BRAND}, home`}><Logo /></a>
   <nav aria-label="Main">
-    {[seven, signs].map(({ name, href }) => <a href={href} aria-current={here === href ? "page" : undefined}>{name}</a>)}
+    {[seven, machinery, signs].map(({ name, href }) => <a href={href} aria-current={here === href ? "page" : undefined}>{name}</a>)}
   </nav>
   <button class="lines" type="button" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" data-menu-open>
     <span></span><span></span><span></span>
