@@ -65,12 +65,13 @@ export const machines = [
     slug: "raptor",
     line: "A two-legged walking kit that falls over, and is open so you can fix that.",
     story: [
-      "About 355 mm tall, with carbon rods for bones, a low-poly shell and a tail it's designed to balance with.",
+      "About 355 mm tall, with carbon rods for bones, a low-poly shell and a tail it's designed to balance with. Each leg has three motors, two at the hip and one at the knee, and the tail has two.",
       "It's meant to come with two ways to walk: a scripted step that should work on a table from day one, and a walk learned in simulation, which is the interesting part. The simulation files come with it, so you can teach it again.",
       "It's a kit for someone who wants to spend a few weekends building it.",
     ],
     specs: [
       ["Height", "About 355 mm to the top of the head"],
+      ["Motors", "8 servos: 3 in each leg, 2 in the tail"],
       ["Brain", "ESP32-S3, with a motion sensor"],
       ["Battery", "2S LiPo, 2200 mAh"],
       ["Weight", "Designed for about 1.1 kg with the battery"],
